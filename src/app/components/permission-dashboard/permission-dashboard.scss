@@ -1,0 +1,22 @@
+:host {
+  .permission-dashboard {
+    display: flex;
+    gap: 24px;
+
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      border-right: 1px solid color-mix(in srgb, var(--text-primary) 20%, transparent);
+      padding-right: 24px;
+
+      app-button {
+        --button-width: 100%;
+      }
+    }
+
+    .content {
+      flex: 1;
+    }
+  }
+}

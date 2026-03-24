@@ -1,0 +1,166 @@
+:host {
+  display: block;
+
+  .team-container {
+    width: 100%;
+    background: var(--employee-card-bg, linear-gradient(135deg, #1e2235, #161929));
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    font-family: inherit;
+
+    .team-header {
+      display: flex;
+      align-items: center;
+      padding: 16px 24px;
+      background: rgba(0, 0, 0, 0.2);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+
+      .header-cell {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--text-secondary, #94a3b8);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+
+      .avatar-col {
+        width: 68px;
+        flex-shrink: 0;
+      }
+
+      .name-col {
+        flex: 1.5;
+      }
+
+      .title-col {
+        flex: 2;
+      }
+    }
+
+    .team-list {
+      display: flex;
+      flex-direction: column;
+
+      .team-row {
+        display: flex;
+        align-items: center;
+        padding: 16px 24px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+        transition:
+          background 0.2s ease,
+          transform 0.2s ease;
+        cursor: default;
+
+        &.manager {
+          background: linear-gradient(90deg, rgba(234, 179, 8, 0.06) 0%, transparent 80%);
+          box-shadow: inset 3px 0 0 0 #eab308;
+
+          .job-title {
+            color: #fde047;
+            background: rgba(234, 179, 8, 0.12);
+          }
+
+          .employee-name {
+            color: #fef08a;
+          }
+        }
+
+        &:last-child {
+          border-bottom: none;
+        }
+
+        &:hover {
+          background: rgba(99, 102, 241, 0.05);
+
+          .avatar-ring {
+            border-color: var(--primary-color, #6366f1);
+          }
+
+          .job-title {
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--primary-color, #818cf8);
+          }
+        }
+
+        .avatar-col {
+          width: 68px;
+          flex-shrink: 0;
+
+          .avatar-wrapper {
+            position: relative;
+            width: 48px;
+            height: 48px;
+
+            .employee-avatar {
+              width: 48px;
+              height: 48px;
+              border-radius: 50%;
+              object-fit: cover;
+              background: rgba(255, 255, 255, 0.1);
+              box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            }
+
+            .avatar-ring {
+              position: absolute;
+              inset: -3px;
+              border-radius: 50%;
+              border: 2px solid transparent;
+              transition: border-color 0.3s ease;
+            }
+          }
+        }
+
+        .name-col {
+          flex: 1.5;
+          display: flex;
+          flex-direction: column;
+          gap: 4px;
+
+          .employee-name {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text-primary, #e2e8f0);
+            letter-spacing: 0.01em;
+          }
+
+          .employee-username {
+            font-size: 0.8rem;
+            color: var(--text-secondary, #64748b);
+          }
+        }
+
+        .title-col {
+          flex: 2;
+          display: flex;
+          align-items: center;
+
+          .job-title {
+            display: inline-flex;
+            align-items: center;
+            padding: 6px 14px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-primary, #cbd5e1);
+            transition: all 0.2s ease;
+          }
+        }
+
+        .actions-col {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+
+          app-button {
+            --button-width: 32px;
+            --button-height: 40px;
+            --button-as-icon-justify-content: center;
+          }
+        }
+      }
+    }
+  }
+}

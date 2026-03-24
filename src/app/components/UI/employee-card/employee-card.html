@@ -1,0 +1,12 @@
+<button class="role-card" (click)="select()">
+  @if (role().icon) {
+    <div class="icon-wrapper">
+      <lucide-angular [img]="role().icon"></lucide-angular>
+    </div>
+  } @else {
+    <div class="icon-wrapper">
+      <p class="initial">{{ role().name.charAt(0) }}</p>
+    </div>
+  }
+  <span class="role-name">{{ role().name }}</span>
+</button>

@@ -1,0 +1,16 @@
+<button
+  class="button"
+  [ngClass]="buttonClasses()"
+  type="button"
+  (click)="handleClick()"
+>
+  @if (icon()) {
+    <lucide-angular [img]="icon()!.name" [size]="iconSize()" />
+  }
+  @if (label()) {
+    <span class="label">{{ label() }}</span>
+  }
+  @if (tooltip()?.text) {
+    <span class="custom-tooltip">{{ tooltip()!.text }}</span>
+  }
+</button>

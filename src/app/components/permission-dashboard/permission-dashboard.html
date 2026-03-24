@@ -1,0 +1,32 @@
+<div class="permission-dashboard">
+  <div class="sidebar">
+    @for (button of filteredPermissionButtons(); track button.label) {
+      <app-button
+        [label]="button.label"
+        [icon]="{ name: button.icon }"
+        [active]="activeButton() === button.label"
+        (click)="selectedButton.set(button.label)"
+      />
+    }
+  </div>
+
+  <div class="content">
+    <div>
+      @if (activeButton() === 'My Team') {
+        <app-my-team [employees]="employeesForLoggedInUser()" [currentUser]="currentUser()!" />
+      }
+      @if (activeButton() === 'Documents') {
+        <app-documents [employees]="employeesForLoggedInUser()" />
+      }
+      @if (activeButton() === 'Reports') {
+        <app-reports [employees]="employeesForLoggedInUser()" />
+      }
+      @if (activeButton() === 'Salary') {
+        <app-salary [employees]="employeesForLoggedInUser()" />
+      }
+    </div>
+  </div>
+</div>
+
+<h2>Employees for logged in user</h2>
+{{ employeesForLoggedInUser() | json }}

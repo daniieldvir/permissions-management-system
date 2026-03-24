@@ -1,0 +1,108 @@
+.user-profile-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: color-mix(in srgb, var(--primary-color) 8%, transparent);
+  padding: 1.5rem 2rem;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--primary-color) 20%, transparent);
+
+  .card {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+
+    .wrapper {
+      position: relative;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+
+      .user-avatar {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 50%;
+        border: 2px solid var(--primary-color);
+        background-color: var(--bg-color);
+      }
+
+      .status-indicator {
+        position: absolute;
+        bottom: 0px;
+        right: 0px;
+        width: 14px;
+        height: 14px;
+        background-color: #10b981;
+        border: 2px solid var(--bg-color);
+        border-radius: 50%;
+      }
+    }
+
+    .user-details {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+
+      .user-name {
+        margin: 0;
+        font-size: 1.125rem;
+        font-weight: 600;
+        color: var(--text-primary);
+        line-height: 1.2;
+      }
+
+      .user-job-title {
+        margin: 0;
+        font-size: 0.875rem;
+        color: color-mix(in srgb, var(--text-primary) 70%, transparent);
+        font-weight: 400;
+      }
+
+      .user-badges {
+        display: flex;
+        gap: 0.5rem;
+        margin-top: 0.25rem;
+        flex-wrap: wrap;
+
+        .badge {
+          padding: 0.15rem 0.5rem;
+          border-radius: 4px;
+          font-size: 0.65rem;
+          font-weight: 500;
+          letter-spacing: 0.02em;
+          display: inline-flex;
+          align-items: center;
+
+          &.role-badge {
+            background-color: color-mix(in srgb, var(--primary-color) 15%, transparent);
+            color: var(--primary-color);
+            border: 1px solid color-mix(in srgb, var(--primary-color) 30%, transparent);
+          }
+
+          &.dept-badge {
+            background-color: color-mix(in srgb, var(--primary-color) 15%, transparent);
+            color: var(--primary-color);
+            border: 1px solid color-mix(in srgb, var(--primary-color) 30%, transparent);
+          }
+        }
+      }
+    }
+  }
+
+  .logout-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    background-color: transparent;
+    color: color-mix(in srgb, var(--text-primary) 70%, transparent);
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    outline: none;
+  }
+}

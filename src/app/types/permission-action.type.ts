@@ -1,0 +1,1 @@
+export type PermissionAction = 'CREATE' | 'READ' | 'UPDATE' | 'DELETE';

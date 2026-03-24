@@ -1,0 +1,13 @@
+@if (currentUser(); as user) {
+  <div class="dashboard-container">
+    <app-logged-in-user-info [user]="user" (logout)="logout()" />
+    <main class="dashboard-content">
+      <app-permission-dashboard
+        [currentUser]="user"
+        [employeesForLoggedInUser]="employeesForLoggedInUser()"
+      />
+    </main>
+  </div>
+} @else {
+  <app-login-page />
+}

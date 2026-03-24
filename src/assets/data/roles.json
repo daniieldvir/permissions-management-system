@@ -1,0 +1,25 @@
+[
+  {
+    "id": "ROLE_ADMIN",
+    "name": "Administrator",
+    "permissions": [
+      { "permissionId": "p_emp_read", "scope": "COMPANY" },
+      { "permissionId": "p_emp_create", "scope": "COMPANY" },
+      { "permissionId": "p_sal_read", "scope": "COMPANY" },
+      { "permissionId": "p_sal_update", "scope": "COMPANY" }
+    ]
+  },
+  {
+    "id": "ROLE_TEAM_LEAD",
+    "name": "Team Leader",
+    "permissions": [
+      { "permissionId": "p_emp_read", "scope": "TEAM" },
+      { "permissionId": "p_sal_read", "scope": "TEAM" }
+    ]
+  },
+  {
+    "id": "ROLE_EMPLOYEE",
+    "name": "Standard Employee",
+    "permissions": [{ "permissionId": "p_emp_read", "scope": "OWN" }]
+  }
+]

@@ -1,0 +1,7 @@
+[
+  { "id": "p_emp_read", "resource": "EMPLOYEES", "action": "READ" },
+  { "id": "p_emp_create", "resource": "EMPLOYEES", "action": "CREATE" },
+  { "id": "p_sal_read", "resource": "SALARY", "action": "READ" },
+  { "id": "p_sal_update", "resource": "SALARY", "action": "UPDATE" },
+  { "id": "p_doc_delete", "resource": "DOCUMENTS", "action": "DELETE" }
+]

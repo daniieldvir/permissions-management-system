@@ -1,0 +1,61 @@
+<div class="team-container">
+  <div class="team-header">
+    <div class="header-cell avatar-col"></div>
+    <div class="header-cell name-col">Employee</div>
+    <div class="header-cell title-col">Job Title</div>
+  </div>
+
+  <div class="team-list">
+    @for (employee of employees(); track employee.id) {
+      <div class="team-row" [class.manager]="employee.roleId === RoleTypeEnum.TEAM_LEAD">
+        <div class="avatar-col">
+          <div class="avatar-wrapper">
+            <img [src]="employee.avatar" [alt]="employee.name" class="employee-avatar" />
+            <div class="avatar-ring"></div>
+          </div>
+        </div>
+
+        <div class="name-col">
+          <span class="employee-name">{{ employee.name }}</span>
+          <span class="employee-username">{{ employee.username }}</span>
+        </div>
+
+        <div class="title-col">
+          <span class="job-title">{{ employee.jobTitle || employee.roleId }}</span>
+        </div>
+
+        <div class="actions-col-wrapper">
+          <div class="actions-col">
+            @if (currentUser().roleId === RoleTypeEnum.ADMIN) {
+              <app-button
+                [icon]="{ name: Users }"
+                [variant]="'secondary'"
+                [tooltip]="{ text: 'See Team', position: 'above' }"
+              />
+              <app-button
+                [icon]="{ name: CreditCard }"
+                [variant]="'secondary'"
+                [tooltip]="{ text: 'See Salary', position: 'above' }"
+              />
+            }
+            @if (
+              currentUser().roleId === RoleTypeEnum.TEAM_LEAD ||
+              currentUser().roleId === RoleTypeEnum.ADMIN
+            ) {
+              <app-button
+                [icon]="{ name: Eye }"
+                [variant]="'secondary'"
+                [tooltip]="{ text: 'See Employee Details', position: 'above' }"
+                (click)="handleSeeEmployeeDetails(employee)"
+              />
+            }
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</div>
+
+@if (employeeDetails() && isDetailsPopupOpen()) {
+  <app-employee-details [employee]="employeeDetails()!" [(isOpen)]="isDetailsPopupOpen" />
+}

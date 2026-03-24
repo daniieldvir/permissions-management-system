@@ -1,0 +1,34 @@
+<div class="employee-details-overlay" (click)="closePopup()" role="presentation">
+  <div
+    class="employee-details-popup"
+    (click)="$event.stopPropagation()"
+    role="dialog"
+    aria-modal="true"
+  >
+    <h2>Employee Details</h2>
+    <div class="content">
+      <div class="item">
+        <span class="label">Name:</span>
+        <span class="value">{{ employee().name }}</span>
+      </div>
+      <div class="item">
+        <span class="label">Email:</span>
+        <span class="value">{{ employee().email }}</span>
+      </div>
+
+      <div class="item">
+        <span class="label">Phone:</span>
+        <span class="value">{{ employee().phone }}</span>
+      </div>
+      <div class="item">
+        <span class="label">Birth Date:</span>
+        <span class="value">{{ employee().birthDate }}</span>
+      </div>
+      <div class="item">
+        <span class="label">Address:</span>
+        <span class="value">{{ employee().address }}</span>
+      </div>
+    </div>
+    <button type="button" class="close" (click)="closePopup()">Close</button>
+  </div>
+</div>

@@ -1,0 +1,1 @@
+export type RoleType = 'ROLE_ADMIN' | 'ROLE_TEAM_LEAD' | 'ROLE_EMPLOYEE';

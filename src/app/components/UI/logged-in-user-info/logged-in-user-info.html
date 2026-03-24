@@ -1,0 +1,23 @@
+<header class="user-profile-header">
+  <div class="card">
+    <div class="wrapper">
+      <img [src]="user()?.avatar" [alt]="user()?.name" class="user-avatar" />
+      <div class="status-indicator"></div>
+    </div>
+    <div class="user-details">
+      <h1 class="user-name">{{ user()?.name }}</h1>
+      <p class="user-job-title">{{ user()?.jobTitle }}</p>
+      <div class="user-badges">
+        <span class="badge role-badge">{{ user()?.roleName }}</span>
+        <span class="badge dept-badge">{{ user()?.departmentName }}</span>
+      </div>
+    </div>
+  </div>
+  <app-button
+    class="logout-btn"
+    label="Sign Out"
+    variant="secondary"
+    [icon]="{ name: logOutIcon }"
+    (click)="logout.emit()"
+  />
+</header>
